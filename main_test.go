@@ -35,9 +35,6 @@ func TestDeleteTask(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			result, err := deleteTask(tt.id, tt.tasks)
 
-			/*
-				When you call `fmt.Errorf("task not found")` twice, Go allocates two separate structs in memory. They look identical but they're different pointers — like doing `new Exception("same")` twice in PHP and comparing with `===`. Same message, different objects, so `==` returns false. That's why sentinel errors work — `ErrTaskNotFound` is allocated **once** at package level. Every time you return it, you're returning the same pointer. So `errors.Is` has something stable to compare against.
-			*/
 			if tt.expectedErr != err {
 				t.Errorf("expected error = %v but received = %v", tt.expectedErr, err)
 			}
