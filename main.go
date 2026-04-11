@@ -8,6 +8,8 @@ import (
 	"strconv"
 )
 
+var ErrTaskNotFound = errors.New("task not found")
+
 type Task struct {
 	ID    int
 	Title string
@@ -34,7 +36,7 @@ func deleteTask(id int, tasks []Task) ([]Task, error) {
 	}
 
 	if !isFound {
-		return nil, fmt.Errorf("task with id = %d not found", id)
+		return nil, ErrTaskNotFound
 	}
 	return tasks, nil
 }
@@ -49,7 +51,7 @@ func statusToggle(id int, tasks []Task) ([]Task, error) {
 	}
 
 	if !isFound {
-		return nil, fmt.Errorf("task with id = %d not found", id)
+		return nil, ErrTaskNotFound
 	}
 	return tasks, nil
 }
